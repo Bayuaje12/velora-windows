@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self';">
+  <title>VELORA Island</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="island.css">
+</head>
+<body>
+  <div class="island" id="island">
+    <div class="compact">
+      <div class="cover" id="cover"><span>V</span></div>
+      <div class="meta">
+        <div class="title" id="title">VELORA</div>
+        <div class="artist" id="artist">Siap memutar musik</div>
+      </div>
+      <div class="wave" id="wave">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <button class="mini-btn" id="btnToggle" title="Play/Pause">
+        <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+
+    <div class="expanded">
+      <div class="progress-wrap">
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button class="ctrl" id="btnPrev" title="Sebelumnya">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zm3.5 7 9.5 7V5z"/></svg>
+        </button>
+        <button class="ctrl main" id="btnMainToggle" title="Play/Pause">
+          <svg id="iconPlay2" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="ctrl" id="btnNext" title="Berikutnya">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM6 19l9.5-7L6 5z"/></svg>
+        </button>
+        <button class="ctrl open-app" id="btnOpen" title="Buka VELORA">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="island.js"></script>
+</body>
+</html>

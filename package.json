@@ -1,0 +1,56 @@
+{
+  "name": "velora-windows",
+  "productName": "VELORA",
+  "version": "1.0.0",
+  "description": "VELORA untuk Windows - pemutar musik dengan Dynamic Island",
+  "main": "main.js",
+  "author": "Bayu",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win portable nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3"
+  },
+  "dependencies": {
+    "music-metadata": "7.14.0"
+  },
+  "build": {
+    "appId": "com.velora.desktop",
+    "productName": "VELORA",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "artifactName": "VELORA-${version}-Windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.png",
+      "uninstallerIcon": "assets/icon.png",
+      "shortcutName": "VELORA"
+    }
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; media-src 'self' file: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self';">
+  <title>VELORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <div class="brand-name">VELORA</div>
+          <div class="brand-sub">untuk Windows</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          Beranda
+        </button>
+        <button class="nav-item" data-view="songs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Semua Lagu
+        </button>
+        <button class="nav-item" data-view="playlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M4 12h10M4 18h6"/><path d="M16 14l2 2 4-5"/></svg>
+          Antrian
+        </button>
+      </nav>
+
+      <div class="side-actions">
+        <button class="side-btn" id="btnAddFiles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah Lagu
+        </button>
+        <button class="side-btn" id="btnAddFolder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          Buka Folder
+        </button>
+      </div>
+
+      <div class="island-card">
+        <div class="island-card-top">
+          <span class="island-dot"></span>
+          <span>Dynamic Island</span>
+        </div>
+        <p>Mini player mengambang di atas layar Windows.</p>
+        <button class="island-toggle" id="btnToggleIsland">Tampilkan / Sembunyikan</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="greet" id="greet">Selamat datang</p>
+          <h1 id="viewTitle">Beranda</h1>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="text" placeholder="Cari lagu, artis, album...">
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">VELORA Windows</p>
+          <h2>Musikmu, di desktop.</h2>
+          <p>Putar musik lokal dengan tampilan VELORA. Ada Dynamic Island yang mengambang di layar, jadi kontrol musik tetap dekat.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="btnPlayAll">Putar Semua</button>
+            <button class="btn-ghost" id="btnShuffle">Acak</button>
+          </div>
+        </div>
+        <div class="hero-art" id="heroArt">
+          <div class="hero-disc">
+            <div class="hero-disc-inner">V</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="section-head">
+          <h3 id="listTitle">Lagu kamu</h3>
+          <span class="count" id="songCount">0 lagu</span>
+        </div>
+        <div class="song-list" id="songList">
+          <div class="empty" id="emptyState">
+            <div class="empty-icon">♫</div>
+            <h4>Belum ada lagu</h4>
+            <p>Klik <strong>Tambah Lagu</strong> atau <strong>Buka Folder</strong> untuk memuat musik dari komputer kamu.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="player">
+    <div class="now">
+      <div class="now-cover" id="nowCover"><span>V</span></div>
+      <div class="now-meta">
+        <div class="now-title" id="nowTitle">Belum ada lagu diputar</div>
+        <div class="now-artist" id="nowArtist">VELORA</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-buttons">
+        <button class="icon-btn" id="btnPrev" title="Sebelumnya">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zm3.5 7 9.5 7V5z"/></svg>
+        </button>
+        <button class="play-btn" id="btnPlay" title="Putar">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnNext" title="Berikutnya">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM6 19l9.5-7L6 5z"/></svg>
+        </button>
+      </div>
+      <div class="progress-row">
+        <span id="timeCur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0">
+        <span id="timeDur">0:00</span>
+      </div>
+    </div>
+
+    <div class="right-controls">
+      <button class="icon-btn small" id="btnShuffleToggle" title="Acak">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+      </button>
+      <div class="volume">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H2v6h4l5 4zM15 9a4 4 0 0 1 0 6M18.5 5.5a8 8 0 0 1 0 13"/></svg>
+        <input type="range" id="volume" min="0" max="100" value="85">
+      </div>
+    </div>
+  </footer>
+
+  <audio id="audio"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
